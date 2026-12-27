@@ -1,0 +1,10 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Schoeppner;Bryan;;;
+FN:Bryan Schoeppner
+ORG:Blackwire Industries
+TITLE:Founder & CEO
+TEL;TYPE=WORK,VOICE:+15096193936
+EMAIL;TYPE=WORK,INTERNET:bryan@getblackwire.com
+URL:https://getblackwire.com
+END:VCARD
