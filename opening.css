@@ -1,9 +1,12 @@
 /* The page for people opening or taking over a store or restaurant. Colours and type come from style.css. */
 .offer { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); align-items: center;
-  gap: 40px clamp(32px, 6vw, 100px); padding: clamp(44px, 6vw, 88px) var(--gutter); background: #020814; color: #fff;
-  border-top: 1px solid #59616d; }
+  gap: 40px clamp(32px, 6vw, 100px); padding: clamp(44px, 6vw, 88px) var(--gutter); background: #020814; }
+.kicker { margin: 0 0 20px; color: var(--ice); font-size: 18px; font-weight: 600; }
+.within { display: flex; flex-wrap: wrap; gap: 0 32px; padding: 10px var(--gutter); border-block: 1px solid var(--rule); color: var(--ink); }
+.within a { padding: 10px 0; }
 .offer h1 { font-size: clamp(38px, 4.6vw, 74px); }
-.sheet { background: #fff; color: var(--ink); padding: clamp(22px, 2.6vw, 38px); border-radius: 6px; }
+.sheet { --ink: #11151c; background: #fff; color: var(--ink); padding: clamp(22px, 2.6vw, 38px); border-radius: 6px; }
+.sheet h2, .sheet h3 { color: var(--ink); }
 .sheet h2 { font-size: clamp(23px, 2vw, 30px); }
 .sheet h3 { margin: 22px 0 6px; padding-top: 16px; border-top: 3px solid var(--ink); font-size: 17px; }
 .sheet ul { list-style: none; margin: 0; padding: 0; }
@@ -14,22 +17,22 @@
   border: solid var(--blue); border-width: 0 3px 3px 0; transform: rotate(45deg); }
 .sheet .note { margin: 4px 0 0; color: #4a5563; font-size: 15px; }
 .band h3 { margin: 0 0 8px; font-size: clamp(21px, 1.8vw, 26px); line-height: 1.25; }
-.keys { margin: 0; padding: 0; list-style: none; border-top: 3px solid var(--ink); }
+.keys { margin: 0; padding: 0; list-style: none; border-top: 1px solid #59616d; }
 .keys li { padding: 16px 0; border-bottom: 1px solid var(--rule); }
-.keys b { display: block; }
+.keys b { color: #fff; display: block; }
 .packs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(24px, 4vw, 64px);
   margin-top: 44px; }
-.packs > div { border-top: 3px solid var(--ink); padding-top: 20px; }
-.price { margin: 0 0 10px; font-size: clamp(38px, 4vw, 60px); font-weight: 800; letter-spacing: -.02em; line-height: 1; }
+.packs > div { border-top: 1px solid #59616d; padding-top: 20px; }
+.price { color: #fff; margin: 0 0 10px; font-size: clamp(38px, 4vw, 60px); font-weight: 800; letter-spacing: -.02em; line-height: 1; }
 .small { margin-top: 36px; font-size: 17px; }
-.steps { margin: 0 0 18px; padding-left: 1.3em; }
-.steps li { padding: 0 0 16px 6px; }
 @media (max-width: 900px) {
   .offer, .packs { grid-template-columns: minmax(0, 1fr); }
-  .mast nav { flex-wrap: wrap; gap: 0 18px; }
 }
-/* The sample manual, a page to read or print. */
-.manual { max-width: 860px; margin: 0 auto; padding: clamp(36px, 5vw, 64px) var(--gutter); }
+/* The sample manual, a page to read or print: black on white, like the paper it becomes. */
+.manual { --ink: #11151c; --rule: #cfd6df; background: #fff; color: var(--ink);
+  padding: clamp(28px, 4vw, 56px) max(var(--gutter), calc(50vw - 400px)); }
+.manual h1, .manual h2, .manual h3 { color: var(--ink); }
+.manual .crumb a { color: var(--blue); }
 .manual h1 { font-size: clamp(34px, 4vw, 52px); margin-bottom: 24px; }
 .manual h2 { font-size: clamp(25px, 2.4vw, 32px); max-width: none; margin: 48px 0 14px; padding-top: 18px; border-top: 3px solid var(--ink); }
 .manual h3 { margin: 24px 0 6px; font-size: 19px; }
@@ -40,4 +43,4 @@
 .manual ol li { padding: 5px 0 5px 4px; }
 .manual table { width: 100%; margin: 0 0 24px; border-collapse: collapse; }
 .manual th, .manual td { padding: 11px 14px 11px 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
-@media print { .mast, .manual .button { display: none; } }
+@media print { body { background: #fff; } .mast, .foot, .skip, .manual .button, .manual .crumb { display: none; } .manual { padding: 0; } }
